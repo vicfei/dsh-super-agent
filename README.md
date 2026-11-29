@@ -205,7 +205,7 @@ npm run work -- --repo you/your-repo --executor-config executor.json
 npm run tickets                            # stages: queued / working / needs-person / ended
 ```
 
-`claude`, `codex`, `opencode`, `aider` or any shell command works as the worker; 30-minute background cap (timeout kills the whole process group), worker slots, blocked-by-name commands, reports posted back into the thread. Wire a real assessment model with `--assessment llm` (+ `ASSESS_BASE_URL` / `ASSESS_MODEL` / `ASSESS_API_KEY`): called only for inferred candidates, explicit never waits, errors fail closed to negative.
+`claude`, `codex`, `opencode`, `aider` or any shell command works as the worker; 30-minute background cap (timeout kills the whole process group), worker slots, blocked-by-name commands, reports posted back into the thread. "Any CLI" includes agents built on orchestration frameworks — see [A LangGraph agent as a dsh worker](docs/guides/langgraph-worker.md): a ~40-line wrapper puts a StateGraph under ticket governance (`interrupt()` maps onto the approval-file protocol, the checkpointer's thread is the ticket), verified end-to-end in CI (`examples/langgraph-worker/`). Wire a real assessment model with `--assessment llm` (+ `ASSESS_BASE_URL` / `ASSESS_MODEL` / `ASSESS_API_KEY`): called only for inferred candidates, explicit never waits, errors fail closed to negative.
 
 Auto-merge (default **off**) closes the loop with structural brakes — every condition is a checkable fact, never model judgment. Set `"merge": { "enabled": true, … }` in `policy.json` and the watch cycle (or a one-shot `npm run merge -- --repo you/your-repo`) merges a ticket PR only when **all** hold:
 

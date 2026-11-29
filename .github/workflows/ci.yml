@@ -31,3 +31,18 @@ jobs:
       - run: npm ci --no-fund --no-audit
       - run: node_modules/.bin/tsc -p tsconfig.json --noEmit
       - run: node_modules/.bin/vitest run
+  langgraph-example:
+    # The "any CLI is a worker" claim, verified against a real LangGraph graph
+    # (examples/langgraph-worker + docs/guides/langgraph-worker.md)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r examples/langgraph-worker/requirements.txt
+      - run: npm ci --no-fund --no-audit
+      - run: node_modules/.bin/vitest run tests/langgraph-worker.test.ts
